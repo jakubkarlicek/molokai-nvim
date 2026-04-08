@@ -192,10 +192,14 @@ function M.apply(c, config)
   -- Treesitter highlights
   -----------------------------------------------------------------------------
   -- Identifiers
-  hi("@variable",                vim.tbl_extend("force", { fg = c.white }, s_variables))
-  hi("@variable.builtin",       { fg = c.orange, italic = italic })
-  hi("@variable.parameter",     { fg = c.orange, italic = italic })
-  hi("@variable.member",        { fg = c.white })
+  hi("@variable",                   vim.tbl_extend("force", { fg = c.white }, s_variables))
+  hi("TreesitterVariableBuiltin",   { fg = c.orange, italic = italic })
+  hi("TreesitterVariableParameter", { fg = c.orange, italic = italic })
+  hi("TreesitterVariableMember",    { fg = c.white })
+  link("@variable.builtin",         "TreesitterVariableBuiltin")
+  link("@variable.parameter",       "TreesitterVariableParameter")
+  link("@variable.member",          "TreesitterVariableMember")
+  
 
   link("@constant",               "Constant")
   link("@constant.builtin",       "Constant")
